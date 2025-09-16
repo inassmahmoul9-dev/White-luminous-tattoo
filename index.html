@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الوشوم المضيئة — White Luminous Tattoo</title>
+  <style>
+    /* ---------------- reset & base ---------------- */
+    * { box-sizing: border-box; }
+    html,body { margin:0; padding:0; height:100%; }
+    body {
+      font-family: "Tahoma", "Segoe UI", Roboto, sans-serif;
+      background: #f6f6fb;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      direction: rtl;
+    }
+    a { color: inherit; text-decoration:none; }
+
+    /* ---------------- container ---------------- */
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* ---------------- navbar ---------------- */
+    header.site-header {
+      background:#ffffff;
+      box-shadow: 0 4px 18px rgba(20,20,50,0.06);
+      position:sticky;
+      top:0;
+      z-index:40;
+    }
+    .nav-wrap { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:18px 0; }
+    .logo { font-weight:700; color:#6ac5d2; font-size:1.15rem; }
+    nav.main-nav ul { display:flex; gap:22px; list-style:none; margin:0; padding:0; align-items:center; }
+    nav.main-nav a { color:#333; font-weight:600; padding:6px 8px; border-radius:8px; }
+    .nav-actions { display:flex; gap:12px; align-items:center; }
+    .btn { display:inline-block; padding:8px 18px; border-radius:24px; font-weight:700; cursor:pointer; }
+    .btn.ghost { background:#fff; border:1px solid #6ac5d2; color:#333; }
+    .btn.primary { background:#6ac5d2; color:#fff; }
+
+    /* ---------------- hero ---------------- */
+    .hero {
+      display:flex;
+      gap:32px;
+      align-items:center;
+      padding:60px 0;
+      background: linear-gradient(135deg,#f0f6ff 40%, #fff 100%);
+    }
+    .hero-left { flex:1 1 520px; max-width:640px; }
+    .hero-title {
+      font-size:3.25rem;
+      margin:0 0 12px 0;
+      color:#6ac5d2; /* white headline per request */
+      text-shadow: 0 6px 22px rgba(0,0,0,0.22);
+      line-height:1.02;
+    }
+    .hero-sub { color:#333; font-size:1.05rem; margin-bottom:20px; }
+    .search-box {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      background:#fff;
+      border-radius:40px;
+      padding:10px 12px;
+      box-shadow: 0 8px 24px rgba(90,63,176,0.08);
+      width: min(520px,100%);
+    }
+    .search-box input {
+      border:0; outline:0; font-size:1rem; padding:10px;
+      background:transparent; text-align:right; flex:1;
+    }
+    .search-box button {
+      background:#6ac5d2; color:#fff; border:0; width:46px; height:46px; border-radius:50%; cursor:pointer; font-weight:700;
+    }
+
+    .hero-right { flex:1 1 420px; display:flex; justify-content:center; }
+    .hero-right img {
+      width:100%; max-width:520px; border-radius:18px;
+      box-shadow: 0 18px 60px rgba(20,20,50,0.12);
+      display:block;
+    }
+
+    /* ---------------- sections ---------------- */
+    section { padding:48px 0; }
+    h2.section-title {
+      text-align:center; font-size:1.7rem; color:#6ac5d2; margin:0 0 26px 0;
+    }
+
+    /* features grid */
+    .features-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:18px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .feature-card {
+      background:#fff; border-radius:14px; padding:20px; text-align:center;
+      box-shadow: 0 6px 20px rgba(40,30,80,0.04);
+    }
+    .feature-card h3 { margin:10px 0 6px 0; color:#333; }
+    .feature-card p { margin:0; color:#666; font-size:0.95rem; }
+
+    /* products gallery */
+    .gallery {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:18px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .gallery .item {
+      background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(20,20,50,0.06);
+      text-align:center;
+    }
+    .gallery img { width:100%; height:240px; object-fit:cover; display:block; }
+    .gallery h4 { margin:12px; font-size:1rem; color:#333; }
+
+    /* testimonials */
+    .testimonials {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap:18px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .t-card {
+      background:#fff; border-radius:12px; padding:18px; box-shadow: 0 6px 24px rgba(40,30,80,0.04);
+    }
+    .t-card p { font-style:italic; color:#444; margin:0 0 12px 0; }
+    .t-card b { color:#6ac5d2; }
+
+    /* faq */
+    .faq-list { max-width:900px; margin:0 auto; display:grid; gap:12px; }
+    .faq-item { background:#fff; border-radius:12px; padding:16px; box-shadow:0 4px 14px rgba(20,20,50,0.04); }
+    .faq-item b { display:block; margin-bottom:8px; color:#333; }
+
+    /* footer */
+    footer.site-footer {
+      background:#222; color:#fff; padding:30px 20px; margin-top:36px;
+    }
+    footer .top { display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; }
+    footer .copyright { text-align:center; margin-top:18px; color:#ddd; font-size:0.95rem; }
+
+    /* responsive */
+    @media (max-width:960px) {
+      .hero { padding:36px 18px; }
+      .hero-title { font-size:2rem; color:#fff; }
+      .hero-right img { max-width:420px; }
+      .nav-wrap { padding:12px 18px; }
+    }
+    @media (max-width:640px) {
+      .hero { flex-direction:column-reverse; text-align:center; gap:20px; }
+      .hero-left, .hero-right { max-width:100%; width:100%; }
+      nav.main-nav ul { display:none; } /* simplify mobile nav */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="logo">الوشوم المضيئة ✨</div>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#gallery">التصاميم</a></li>
+          <li><a href="#testimonials">آراء العملاء</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn ghost" href="#contact">تواصل</a>
+        <a class="btn primary" href="#gallery">اطلب الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container hero-left">
+        <!-- white title as requested -->
+        <h1 class="hero-title">أضيئي إطلالتك بوشوم مضيئة ✨</h1>
+        <p class="hero-sub">ملصقات تاتو بيضاء تتوهج في الظلام — مثالية للحفلات، التصوير، والمناسبات. سهلة التطبيق وآمنة على البشرة.</p>
+
+        <!-- CTA / input -->
+        <div class="search-box" role="search" aria-label="ابحث عن التصميم">
+          <input type="text" placeholder="اكتب اسم التصميم أو اختاري فرقة (مثال: فراشة، ماندالا)" />
+          <button aria-label="ابحث">→</button>
+        </div>
+      </div>
+
+      <div class="container hero-right">
+        <!-- PUT your hero image file at images/tattoo-hero.jpg or update the path below -->
+        <img src="C:\Users\inas\Desktop\New folder/tattoo-hero.jpg" alt="وشوم مضيئة على الجلد — مثال">
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">لماذا تختارين الوشوم المضيئة؟</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <img src="C:\Users\inas\Desktop\New folder/image2.jpg" alt="" style="width:100%;border-radius:10px;margin-bottom:12px;">
+            <h3>توهّج واضح</h3>
+            <p>تصاميم بيضاء تضيف بريقًا مميزًا تحت الإضاءة الخافتة أو الأشعة فوق البنفسجية.</p>
+          </div>
+          <div class="feature-card">
+            <img src="C:\Users\inas\Desktop\New folder/image.jpg" alt="" style="width:100%;border-radius:10px;margin-bottom:12px;">
+            <h3>آمن على البشرة</h3>
+            <p>مواد غير سامة ومختبرة لتناسب معظم أنواع البشرة.</p>
+          </div>
+          <div class="feature-card">
+            <img src="C:\Users\inas\Desktop\New folder/image3.jpg" alt="" style="width:100%;border-radius:10px;margin-bottom:12px;">
+            <h3>سهل التطبيق</h3>
+            <p>يوضع بالماء خلال ثواني ويعطي نتيجة احترافية دون أدوات خاصة.</p>
+          </div>
+          <div class="feature-card">
+            <img src="C:\Users\inas\Desktop\New folder/image4.jpg" alt="" style="width:100%;border-radius:10px;margin-bottom:12px;">
+            <h3>يدوم لأيام</h3>
+            <p>ثبات جيد ومقاومة للماء مع العناية المناسبة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY / PRODUCTS -->
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title">مجموعة التصاميم</h2>
+        <div class="gallery">
+          <div class="item">
+            <img src="C:\Users\inas\Desktop\New folder/faracha.jpg" alt="تصميم فراشة مضيء">
+            <h4>فراشات مضيئة</h4>
+          </div>
+          <div class="item">
+            <img src="C:\Users\inas\Desktop\New folder/mandala.jpg" alt="تصميم ماندالا مضيء">
+            <h4>ماندالا متوهجة</h4>
+          </div>
+          <div class="item">
+            <img src="C:\Users\inas\Desktop\New folder/na9cha.jpg" alt="نقش حناء مضيء">
+            <h4>نقوش حناء مضيئة</h4>
+          </div>
+          <div class="item">
+            <img src="C:\Users\inas\Desktop\New folder/njma.jpg" alt="مجموعة نجوم">
+            <h4>نجوم وكواكب</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">آراء العملاء</h2>
+        <div class="testimonials">
+          <div class="t-card">
+            <p>"التاتو المضيء لفت الانتباه في حفلتي! سهل التطبيق ومظهره راقي."</p>
+            <b>— سارة</b>
+          </div>
+          <div class="t-card">
+            <p>"جودة ممتازة، وبالفعل يظل لعدة أيام إذا اعتنيت به."</p>
+            <b>— ليلى</b>
+          </div>
+          <div class="t-card">
+            <p>"أحببت التصاميم البيضاوية، تعطيني صور رائعة في الليل."</p>
+            <b>— مريم</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <b>هل هذه الوشوم آمنة على البشرة؟</b>
+            <p>نعم — مصنوعة من معايير مواد صالحة للبشرة وغير سامة. ننصح بإجراء اختبار بسيط على جزء صغير من الجلد إذا كانت بشرتك حساسة.</p>
+          </div>
+          <div class="faq-item">
+            <b>كم تدوم؟</b>
+            <p>تدوم عادة من 3 إلى 5 أيام اعتمادًا على نوع البشرة والعناية (تجنب فرك المنطقة بكثرة).</p>
+          </div>
+          <div class="faq-item">
+            <b>كيف أزيلها؟</b>
+            <p>يمكن إزالتها بمزيل مكياج زيتي أو بزيت الأطفال وفرك خفيف.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section id="contact">
+      <div class="container" style="text-align:center;">
+        <h2 class="section-title">هل لديك استفسار؟ تواصل معنا</h2>
+        <p style="max-width:760px;margin:0 auto 18px;color:#444;">للطلبات أو الأسئلة الخاصة بالتصاميم، راسلنا عبر الإيميل أو عبر صفحاتنا على وسائل التواصل.</p>
+        <a class="btn primary" href="mailto:info@example.com">أرسل لنا رسالة</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container top">
+      <div>
+        <h3 style="color:#fff;margin:0 0 8px 0;">الوشوم المضيئة</h3>
+        <p style="color:#ddd;margin:0;">ملصقات تاتو بيضاء تتوهج في الظلام — آمنة وسهلة التطبيق.</p>
+      </div>
+
+      <div style="text-align:left;">
+        <p style="color:#fff;margin:0 0 8px 0;"><strong>تابعنا</strong></p>
+        <p style="margin:0;"><a href="#" style="color:#9fe8ff;margin-left:10px;">إنستغرام</a><a href="#" style="color:#6ac5d2;margin-left:10px;">تيك توك</a></p>
+      </div>
+    </div>
+
+    <div class="container copyright">
+      <p>© 2025 الوشوم المضيئة — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+</body>
+</html>
